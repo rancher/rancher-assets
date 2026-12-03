@@ -4,7 +4,7 @@
 # PROD Dockerfile - uses stable/release branches and commits
 
 # TODO: make this part of the config and parameterize it
-FROM --platform=$BUILDPLATFORM rancher/rancher-assets:v2.16-20261118T1113Z-dev@sha256:502a9ef50ebd8a263c7c184cd8a8bb60cfa4d46c0841d2d7efe6a78142e1a30d AS rancher-assets-cache
+FROM --platform=$BUILDPLATFORM rancher/rancher-assets:v2.16-20261126T1714Z@sha256:f9921347734bbd46cd118a80f545b2438486767f941d9661d4a6fd49ca4ea750 AS rancher-assets-cache
 
 FROM --platform=$BUILDPLATFORM registry.suse.com/bci/bci-base:{{.BciBaseVersion}} AS builder
 RUN zypper refresh && zypper -n install git-core && \
