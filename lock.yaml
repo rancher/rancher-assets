@@ -3,30 +3,30 @@ chart-versions:
         upstream-refs:
             prod:
                 charts:
-                    fetched-at: 2026-11-26T17:01:15.993397704Z
+                    fetched-at: 2026-12-04T04:58:58.496275019Z
                     branch: release-v2.16
-                    commit: e8efb92c2b98fa01b5d53cd4b1e79035cf474075
+                    commit: 417efba2d01560b53a3d8b1516883316eaf305af
                 partner:
-                    fetched-at: 2026-11-26T17:01:16.966162252Z
+                    fetched-at: 2026-12-04T04:58:59.113335206Z
                     branch: main
-                    commit: ddf140ba03d21c528d9562be5ee0d57772012913
+                    commit: 94a980398da249e6f984d57f32360e78b1864cc7
                 rke2:
-                    fetched-at: 2026-11-26T17:01:17.944130667Z
+                    fetched-at: 2026-12-04T04:58:59.730335214Z
                     branch: main
-                    commit: f3712728deb5cb8fdda4dd204ced6a6e62cf2af3
+                    commit: d93e35295745a548906044b5790968fb9100db94
             dev:
                 charts:
-                    fetched-at: 2026-11-30T16:28:56.441340416Z
+                    fetched-at: 2026-12-04T04:59:00.346848365Z
                     branch: dev-v2.16
-                    commit: 9de786e38d73e7b91e6342f5e76aa3668161acb0
+                    commit: 914bbec992b31c5cd47c23b63bc2c701fe355086
                 partner:
-                    fetched-at: 2026-11-30T16:28:57.360714917Z
+                    fetched-at: 2026-12-04T04:59:01.001429062Z
                     branch: main
-                    commit: ae56273003e84c6b943fd8e9d46d66fb487fda2d
+                    commit: 94a980398da249e6f984d57f32360e78b1864cc7
                 rke2:
-                    fetched-at: 2026-11-30T16:28:58.343936905Z
+                    fetched-at: 2026-12-04T04:59:01.621726424Z
                     branch: main
-                    commit: c99ae09635510b7ef7bf59008db90bf7fc632d79
+                    commit: d93e35295745a548906044b5790968fb9100db94
 base-image:
     bci-base: 16.0@sha256:ecda7b3f321d048b78f4c595961343f29683832998b90aa69bf5ac263d083943
     bci-micro: 16.0@sha256:a83dd744de9ec76debfd163f16eee7ffc91963baaf0135d7f53f2e42244976aa
@@ -34,5 +34,5 @@ copy-script-hash: 37114795bbe1faac92fcc3219079a402f3a665e0494d27b6f6c40cc0527da0
 template-hashes:
     prod-template: 9e89c4428246e789a7a15cee03edea4d167676f17d05a978092479e590e2b43b
     dev-template: b10db01b4a40e2ce569fdf7a4d771f389458a7e9995f8c89a586dca29e40f48a
-generated-at: 2026-11-30T16:28:58.343959522Z
+generated-at: 2026-12-04T04:59:01.621745633Z
 generator-version: v0.1.0
