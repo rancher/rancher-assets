@@ -26,8 +26,8 @@ for name in $(yq -re '.entries | keys[]' "${index}"); do
 
     # CAS implementation uses a 2-digit subdirectory structure to avoid too many files in a single directory
     # see https://github.com/rancher/rancher/pull/58775
-    dest_path="${digest:0:2}/${digest}"
-    dest="${DEST_CACHE}/${dest_path}.tgz"
+    dest_path="${digest:0:2}/${digest}.tgz"
+    dest="${DEST_CACHE}/${dest_path}"
     mkdir -p "$(dirname "${dest}")"
 
     # Original chart filename under `assets/` structure
