@@ -32,7 +32,7 @@ base-image:
     bci-micro: 16.0@sha256:a83dd744de9ec76debfd163f16eee7ffc91963baaf0135d7f53f2e42244976aa
 copy-script-hash: e84c7d40343c1d59f848a761172241dc5ec19b66145cf931926e8b60c2e4e423
 template-hashes:
-    prod-template: 9e89c4428246e789a7a15cee03edea4d167676f17d05a978092479e590e2b43b
-    dev-template: b10db01b4a40e2ce569fdf7a4d771f389458a7e9995f8c89a586dca29e40f48a
-generated-at: 2026-12-08T09:23:59.37355685Z
+    prod-template: 8391ae33753c6cab40daec2819819f2a0d0dc535bace27843d487fcbd8353c9f
+    dev-template: fbf5a93f8710056fb55a9318f7ebf09b237e8f5c6e18c4e808e100c08d831439
+generated-at: 2026-12-08T14:52:43.59922322Z
 generator-version: v0.1.0
