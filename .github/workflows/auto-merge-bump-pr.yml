@@ -13,7 +13,7 @@ jobs:
   auto-merge:
     name: Auto-merge bump PR
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     if: >-
       github.event.pull_request.user.login == 'rancher-pr-actions-write[bot]' &&
       contains(github.event.pull_request.labels.*.name, 'status/auto-created') &&
@@ -63,10 +63,10 @@ jobs:
 
               echo "STATUS: ${STATUS}"
               case "$STATUS" in
-                PENDING|IN_PROGRESS|QUEUED)     echo "sleeping 30" && sleep 30 ;;
+                PENDING|IN_PROGRESS|QUEUED)     echo "sleeping 60" && sleep 60 ;;
                 SUCCESS)                        echo "  ✓ $CHECK_NAME succeeded"; break ;;
                 FAILURE|ERROR|CANCELLED)        echo "  ✗ $CHECK_NAME failed ($STATUS)"; exit 1 ;;
-                *) sleep 30 ;;
+                *) sleep 60 ;;
               esac
 
             done
