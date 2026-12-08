@@ -4,7 +4,7 @@
 # DEV Dockerfile - uses dev branches and commits
 
 # TODO: make this part of the config and parameterize it
-FROM --platform=$BUILDPLATFORM rancher/rancher-assets:v2.16-20261118T1113Z-dev@sha256:502a9ef50ebd8a263c7c184cd8a8bb60cfa4d46c0841d2d7efe6a78142e1a30d AS rancher-assets-cache
+FROM --platform=$BUILDPLATFORM rancher/rancher-assets:v2.16-20261202T1912Z-dev@sha256:21cf624701dba8ac547b1b06e684412a4462efa2c51c3f19b8f159c4f8437eb2 AS rancher-assets-cache
 
 FROM --platform=$BUILDPLATFORM registry.suse.com/bci/bci-base:{{.BciBaseVersion}} AS builder
 RUN zypper refresh && zypper -n install git-core && \
@@ -24,9 +24,10 @@ RUN mkdir -p /var/lib/rancher-data/local-catalogs/v2 && \
     git update-ref --no-deref HEAD FETCH_HEAD
 
 # rancher/charts may no longer contain charts tarballs under `assets/`, but they are needed for airgap environments
+# TODO: switch last argument to /var/lib/rancher-data/local-catalogs/v2/.cache when a new cache image is used
 COPY --from=rancher-assets-cache /var/lib/rancher-data/local-catalogs/v2/rancher-charts/4b40cac650031b74776e87c1a726b0484d0877c3ec137da0872547ff9b73a721 /cache/rancher-charts
-COPY scripts/reconstruct-assets-dir.sh /reconstruct-assets-dir.sh
-RUN /reconstruct-assets-dir.sh {{(index .ClusterRepos "charts").Path}} /cache/rancher-charts
+COPY scripts/build-cache.sh /build-cache.sh
+RUN /build-cache.sh {{(index .ClusterRepos "charts").Path}} /charts-cache /cache/rancher-charts
 
 # Clone partner-charts repository (DEV)
 FROM --platform=$BUILDPLATFORM builder AS partner-charts
@@ -55,6 +56,8 @@ FROM registry.suse.com/bci/bci-micro:{{.BciMicroVersion}}
 COPY --from=rancher-charts {{(index .ClusterRepos "charts").Path}} {{(index .ClusterRepos "charts").Path}}
 COPY --from=partner-charts {{(index .ClusterRepos "partner").Path}} {{(index .ClusterRepos "partner").Path}}
 COPY --from=rke2-charts {{(index .ClusterRepos "rke2").Path}} {{(index .ClusterRepos "rke2").Path}}
+
+COPY --from=rancher-charts /charts-cache /var/lib/rancher-data/local-catalogs/v2/.cache
 
 # Copy charts copy script
 COPY package/copy-charts.sh /usr/local/bin/copy-charts
