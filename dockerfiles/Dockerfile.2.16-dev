@@ -36,7 +36,7 @@ RUN mkdir -p /var/lib/rancher-data/local-catalogs/v2 && \
     git init /var/lib/rancher-data/local-catalogs/v2/rancher-partner-charts/8f17acdce9bffd6e05a58a3798840e408c4ea71783381ecd2e9af30baad65974 && \
     cd /var/lib/rancher-data/local-catalogs/v2/rancher-partner-charts/8f17acdce9bffd6e05a58a3798840e408c4ea71783381ecd2e9af30baad65974 && \
     git remote add origin https://git.rancher.io/partner-charts && \
-    git fetch --depth 1 origin 7f6faf948c01cceb303863e134d9155c3c4ad38f && \
+    git fetch --depth 1 origin 9abeedb35e52f26507ea12c5b622b1a2949fa36b && \
     git update-ref --no-deref HEAD FETCH_HEAD
 
 # Clone rke2-charts repository (DEV)
@@ -46,7 +46,7 @@ RUN mkdir -p /var/lib/rancher-data/local-catalogs/v2 && \
     git init /var/lib/rancher-data/local-catalogs/v2/rancher-rke2-charts/675f1b63a0a83905972dcab2794479ed599a6f41b86cd6193d69472d0fa889c9 && \
     cd /var/lib/rancher-data/local-catalogs/v2/rancher-rke2-charts/675f1b63a0a83905972dcab2794479ed599a6f41b86cd6193d69472d0fa889c9 && \
     git remote add origin https://git.rancher.io/rke2-charts && \
-    git fetch --depth 1 origin d93e35295745a548906044b5790968fb9100db94 && \
+    git fetch --depth 1 origin 094f88713495e91a86b00e63accfe415e01251bd && \
     git update-ref --no-deref HEAD FETCH_HEAD
 
 # Consolidated charts image
@@ -68,8 +68,8 @@ ENV CHART_BRANCH=dev-v2.16 \
     PARTNER_BRANCH=main \
     RKE2_BRANCH=main \
     CHART_COMMIT=3cf7229807238030c39d6b59bf657115018ba3e3 \
-    PARTNER_COMMIT=7f6faf948c01cceb303863e134d9155c3c4ad38f \
-    RKE2_COMMIT=d93e35295745a548906044b5790968fb9100db94
+    PARTNER_COMMIT=9abeedb35e52f26507ea12c5b622b1a2949fa36b \
+    RKE2_COMMIT=094f88713495e91a86b00e63accfe415e01251bd
 
 # Runtime labels - provided by build
 ARG VERSION
@@ -94,9 +94,9 @@ LABEL "io.artifacthub.package.logo-url"="https://raw.githubusercontent.com/ranch
     "io.rancher.charts.branch"=dev-v2.16 \
     "io.rancher.charts.commit"=3cf7229807238030c39d6b59bf657115018ba3e3 \
     "io.rancher.partner.branch"=main \
-    "io.rancher.partner.commit"=7f6faf948c01cceb303863e134d9155c3c4ad38f \
+    "io.rancher.partner.commit"=9abeedb35e52f26507ea12c5b622b1a2949fa36b \
     "io.rancher.rke2.branch"=main \
-    "io.rancher.rke2.commit"=d93e35295745a548906044b5790968fb9100db94
+    "io.rancher.rke2.commit"=094f88713495e91a86b00e63accfe415e01251bd
 
 # Default command: copy charts to shared volume
 CMD ["/usr/local/bin/copy-charts"]
