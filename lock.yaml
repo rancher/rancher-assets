@@ -3,30 +3,30 @@ chart-versions:
         upstream-refs:
             prod:
                 charts:
-                    fetched-at: 2026-12-04T05:32:13.982366392Z
+                    fetched-at: 2026-12-09T11:13:51.593871208Z
                     branch: release-v2.16
-                    commit: 417efba2d01560b53a3d8b1516883316eaf305af
+                    commit: e743814ad36ad8f36387ad282ddeb1111b165ae7
                 partner:
-                    fetched-at: 2026-12-07T12:33:56.898261128Z
+                    fetched-at: 2026-12-09T11:13:52.004594095Z
                     branch: main
-                    commit: 7f6faf948c01cceb303863e134d9155c3c4ad38f
+                    commit: 9abeedb35e52f26507ea12c5b622b1a2949fa36b
                 rke2:
-                    fetched-at: 2026-12-04T05:32:15.174033777Z
+                    fetched-at: 2026-12-09T11:13:52.421403884Z
                     branch: main
-                    commit: d93e35295745a548906044b5790968fb9100db94
+                    commit: 094f88713495e91a86b00e63accfe415e01251bd
             dev:
                 charts:
                     fetched-at: 2026-12-08T09:23:58.447732572Z
                     branch: dev-v2.16
                     commit: 3cf7229807238030c39d6b59bf657115018ba3e3
                 partner:
-                    fetched-at: 2026-12-07T12:33:58.388789248Z
+                    fetched-at: 2026-12-09T11:13:53.266848243Z
                     branch: main
-                    commit: 7f6faf948c01cceb303863e134d9155c3c4ad38f
+                    commit: 9abeedb35e52f26507ea12c5b622b1a2949fa36b
                 rke2:
-                    fetched-at: 2026-12-04T05:32:16.97772963Z
+                    fetched-at: 2026-12-09T11:13:53.682160697Z
                     branch: main
-                    commit: d93e35295745a548906044b5790968fb9100db94
+                    commit: 094f88713495e91a86b00e63accfe415e01251bd
 base-image:
     bci-base: 16.0@sha256:ecda7b3f321d048b78f4c595961343f29683832998b90aa69bf5ac263d083943
     bci-micro: 16.0@sha256:a83dd744de9ec76debfd163f16eee7ffc91963baaf0135d7f53f2e42244976aa
@@ -34,5 +34,5 @@ copy-script-hash: e84c7d40343c1d59f848a761172241dc5ec19b66145cf931926e8b60c2e4e4
 template-hashes:
     prod-template: 8391ae33753c6cab40daec2819819f2a0d0dc535bace27843d487fcbd8353c9f
     dev-template: fbf5a93f8710056fb55a9318f7ebf09b237e8f5c6e18c4e808e100c08d831439
-generated-at: 2026-12-08T14:52:43.59922322Z
+generated-at: 2026-12-09T11:13:53.682190102Z
 generator-version: v0.1.0
