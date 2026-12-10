@@ -39,11 +39,6 @@ for name in $(yq -re '.entries | keys[]' "${index}"); do
       # CACHE_FROM provided already follows new caching implementation (resulting from running this script)
       cached=$((cached+1))
       cp "${CACHE_FROM}/${dest_path}" "${dest}"
-    elif [ -f "${CACHE_FROM}/assets/${name}/${chart_filename}" ]; then
-      # CACHE_FROM is an old 'assets/' based structured
-      # TODO: remove this case once the cache image referenced uses the new directory structure (covered by previous case)
-      cached=$((cached+1))
-      cp "${CACHE_FROM}/assets/${name}/${chart_filename}" "${dest}"
     elif git -C "${REPO_DIR}" cat-file -e "HEAD:assets/${name}/${chart_filename}" 2>/dev/null ; then
       # Repository contains checked-out charts under `assets/`
       cached=$((cached+1))
