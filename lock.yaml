@@ -11,22 +11,22 @@ chart-versions:
                     branch: main
                     commit: 9abeedb35e52f26507ea12c5b622b1a2949fa36b
                 rke2:
-                    fetched-at: 2026-12-10T10:37:51.733103848Z
+                    fetched-at: 2026-12-10T11:24:53.179620916Z
                     branch: main
-                    commit: 35d6a4a7e1fa104ab4dc938b3599fb1fdc457f0f
+                    commit: dac8c0df7ceaf66b830392c951677ecad16d7a8c
             dev:
                 charts:
-                    fetched-at: 2026-12-10T10:37:52.134580798Z
+                    fetched-at: 2026-12-10T11:24:53.81846168Z
                     branch: dev-v2.16
-                    commit: 2471319b0cb53699fc75de87eb6273af693a82e6
+                    commit: e4d8d72dd0d1c505937148fdb32a84e40b057543
                 partner:
                     fetched-at: 2026-12-09T11:13:53.266848243Z
                     branch: main
                     commit: 9abeedb35e52f26507ea12c5b622b1a2949fa36b
                 rke2:
-                    fetched-at: 2026-12-10T10:37:52.924447466Z
+                    fetched-at: 2026-12-10T11:24:55.047413239Z
                     branch: main
-                    commit: 35d6a4a7e1fa104ab4dc938b3599fb1fdc457f0f
+                    commit: dac8c0df7ceaf66b830392c951677ecad16d7a8c
 base-image:
     bci-base: 16.0@sha256:ecda7b3f321d048b78f4c595961343f29683832998b90aa69bf5ac263d083943
     bci-micro: 16.0@sha256:a83dd744de9ec76debfd163f16eee7ffc91963baaf0135d7f53f2e42244976aa
@@ -34,5 +34,5 @@ copy-script-hash: e84c7d40343c1d59f848a761172241dc5ec19b66145cf931926e8b60c2e4e4
 template-hashes:
     prod-template: 8391ae33753c6cab40daec2819819f2a0d0dc535bace27843d487fcbd8353c9f
     dev-template: fbf5a93f8710056fb55a9318f7ebf09b237e8f5c6e18c4e808e100c08d831439
-generated-at: 2026-12-10T10:37:52.924493632Z
+generated-at: 2026-12-10T11:24:55.047445938Z
 generator-version: v0.1.0
