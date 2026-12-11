@@ -66,6 +66,9 @@ check "second run: nothing to update, exit 2" 2 "$EXIT"
 # 5. the major follows the minor of the tag
 fresh; run v2.17-20261201T1000Z-dev
 check "2.17 dev image: webhook is the 112 entry" "112.0.0+up0.13.0-rc.11" "$(val webhookVersion)"
+check "2.17 dev image: remotedialer-proxy is the 112 entry" "112.0.0+up0.10.0-rc.5" "$(val remoteDialerProxyVersion)"
+check "2.17 dev image: a chart with no 112 entry keeps its pin" "111.0.1+up0.17.0-rc.6" "$(val fleetVersion)"
+check "2.17 dev image: the report lists the chart that keeps its pin" 1 "$(grep -c 'fleetVersion.*the index has no .fleet. of the line (major 112)' "$REPORT")"
 
 # 6. the guard: only dev images of a branch on the new catalog, which is staging and dev-v2.16, its copy
 fresh; run v2.16-20261120T1935Z
