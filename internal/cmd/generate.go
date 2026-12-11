@@ -47,6 +47,10 @@ func Generate(ctx context.Context, args []string) error {
 		return fmt.Errorf("failed to load lock file: %w", err)
 	}
 
+	if err = checkReleasedLinesKeepProd(cfg, lock); err != nil {
+		return err
+	}
+
 	majors := cfg.ListChartMajors()
 	sort.Strings(majors) // Consistent output order
 
@@ -120,34 +124,40 @@ func Generate(ctx context.Context, args []string) error {
 			}
 
 			var prodRefs, devRefs lockfile.UpstreamRefsSet
+			var chartsRef, partnerRef, rke2Ref lockfile.UpstreamRef
 
-			logger.Info("    [prod]")
-			logger.StartProgress("      - charts @ %s: ", chartCfg.Prod.ChartsBranch)
-			chartsRef, err := lockfile.QueryUpstreamRef(ctx, cfg.ClusterRepos["charts"].URL, chartCfg.Prod.ChartsBranch)
-			if err != nil {
-				logger.CompleteProgress("FAILED (%v)", err)
-				return fmt.Errorf("failed to query charts upstream: %w", err)
-			}
-			logger.CompleteProgress("%s", chartsRef.Commit[:8])
-			prodRefs.Charts = chartsRef
+			// A line without a prod section has no prod refs (empty set)
+			if chartCfg.HasProd() {
+				logger.Info("    [prod]")
+				logger.StartProgress("      - charts @ %s: ", chartCfg.Prod.ChartsBranch)
+				chartsRef, err = lockfile.QueryUpstreamRef(ctx, cfg.ClusterRepos["charts"].URL, chartCfg.Prod.ChartsBranch)
+				if err != nil {
+					logger.CompleteProgress("FAILED (%v)", err)
+					return fmt.Errorf("failed to query charts upstream: %w", err)
+				}
+				logger.CompleteProgress("%s", chartsRef.Commit[:8])
+				prodRefs.Charts = chartsRef
 
-			logger.StartProgress("      - partner @ %s: ", chartCfg.Prod.PartnerBranch)
-			partnerRef, err := lockfile.QueryUpstreamRef(ctx, cfg.ClusterRepos["partner"].URL, chartCfg.Prod.PartnerBranch)
-			if err != nil {
-				logger.CompleteProgress("FAILED (%v)", err)
-				return fmt.Errorf("failed to query partner upstream: %w", err)
-			}
-			logger.CompleteProgress("%s", partnerRef.Commit[:8])
-			prodRefs.Partner = partnerRef
+				logger.StartProgress("      - partner @ %s: ", chartCfg.Prod.PartnerBranch)
+				partnerRef, err = lockfile.QueryUpstreamRef(ctx, cfg.ClusterRepos["partner"].URL, chartCfg.Prod.PartnerBranch)
+				if err != nil {
+					logger.CompleteProgress("FAILED (%v)", err)
+					return fmt.Errorf("failed to query partner upstream: %w", err)
+				}
+				logger.CompleteProgress("%s", partnerRef.Commit[:8])
+				prodRefs.Partner = partnerRef
 
-			logger.StartProgress("      - rke2 @ %s: ", chartCfg.Prod.RKE2Branch)
-			rke2Ref, err := lockfile.QueryUpstreamRef(ctx, cfg.ClusterRepos["rke2"].URL, chartCfg.Prod.RKE2Branch)
-			if err != nil {
-				logger.CompleteProgress("FAILED (%v)", err)
-				return fmt.Errorf("failed to query rke2 upstream: %w", err)
+				logger.StartProgress("      - rke2 @ %s: ", chartCfg.Prod.RKE2Branch)
+				rke2Ref, err = lockfile.QueryUpstreamRef(ctx, cfg.ClusterRepos["rke2"].URL, chartCfg.Prod.RKE2Branch)
+				if err != nil {
+					logger.CompleteProgress("FAILED (%v)", err)
+					return fmt.Errorf("failed to query rke2 upstream: %w", err)
+				}
+				logger.CompleteProgress("%s", rke2Ref.Commit[:8])
+				prodRefs.RKE2 = rke2Ref
+			} else {
+				logger.Info("    [prod] none, the line is built as dev only")
 			}
-			logger.CompleteProgress("%s", rke2Ref.Commit[:8])
-			prodRefs.RKE2 = rke2Ref
 
 			// Query DEV branches
 			logger.Info("    [dev]")
@@ -215,7 +225,9 @@ func Generate(ctx context.Context, args []string) error {
 	logger.Success("\nGeneration complete!")
 	logger.Info("\nGenerated files:")
 	for _, major := range majors {
-		logger.Info("  - dockerfiles/Dockerfile.%s", major)
+		if chartCfg, err := cfg.GetChartVersion(major); err == nil && chartCfg.HasProd() {
+			logger.Info("  - dockerfiles/Dockerfile.%s", major)
+		}
 		logger.Info("  - dockerfiles/Dockerfile.%s-dev", major)
 	}
 	if lockChanged {
@@ -223,6 +235,32 @@ func Generate(ctx context.Context, args []string) error {
 		logger.Info("\nReview changes with: git diff dockerfiles/ lock.yaml")
 	} else {
 		logger.Info("\nReview changes with: git diff dockerfiles/")
+	}
+
+	return nil
+}
+
+// checkReleasedLinesKeepProd refuses a config in which a line that has prod refs
+// in the lock has no prod section. The prod section is optional for a line that
+// is not released yet, but once a line is released it cannot become dev-only: a
+// typo or a wrong indentation of its prod section would otherwise drop its prod
+// refs from the lock without any error. If the change is on purpose, the prod
+// refs have to be removed from lock.yaml first.
+func checkReleasedLinesKeepProd(cfg *config.Config, lock *lockfile.Lock) error {
+	majors := cfg.ListRancherMinors()
+	sort.Strings(majors)
+
+	for _, major := range majors {
+		if cfg.ChartVersions[major].HasProd() {
+			continue
+		}
+		if lock.ChartVersions[major].UpstreamRefs.Prod != (lockfile.UpstreamRefsSet{}) {
+			return fmt.Errorf(
+				"chart version %s: lock.yaml has prod refs but config.yaml has no prod section: "+
+					"a released line cannot become dev-only (if it is on purpose, remove its prod refs from lock.yaml first)",
+				major,
+			)
+		}
 	}
 
 	return nil

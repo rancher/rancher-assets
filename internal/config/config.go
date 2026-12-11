@@ -16,6 +16,11 @@ type Config struct {
 }
 
 // ChartVersionConfig defines a Rancher minor version configuration (e.g., 2.14, 2.15)
+//
+// Dev is always required. Prod is optional: a line that is not released yet has
+// no prod section and is built as dev images only, so that a change of a
+// production branch does not release it. A prod section that is present has to
+// be complete.
 type ChartVersionConfig struct {
 	RancherBranch string      `yaml:"rancher-branch"`
 	Prod          BuildConfig `yaml:"prod"`
@@ -39,6 +44,11 @@ type BaseImageConfig struct {
 type ClusterRepoConfig struct {
 	URL  string `yaml:"url"`
 	Path string `yaml:"path"`
+}
+
+// HasProd reports whether the line has a prod section.
+func (c ChartVersionConfig) HasProd() bool {
+	return c.Prod != (BuildConfig{})
 }
 
 // Load reads and parses the config.yaml file
@@ -67,17 +77,7 @@ func (c *Config) Validate() error {
 	}
 
 	for major, chartCfg := range c.ChartVersions {
-		if chartCfg.RancherBranch == "" {
-			return fmt.Errorf("chart version %s: rancher-branch is required", major)
-		}
-
-		// Validate prod config
-		if err := validateBuildConfig(major, "prod", chartCfg.Prod); err != nil {
-			return err
-		}
-
-		// Validate dev config
-		if err := validateBuildConfig(major, "dev", chartCfg.Dev); err != nil {
+		if err := validateChartVersion(major, chartCfg); err != nil {
 			return err
 		}
 	}
@@ -111,6 +111,22 @@ func clusterRepoKeyErr(repo, key string) error {
 	}
 	text += " is required"
 	return errors.New(text)
+}
+
+// validateChartVersion validates the config of one line: its rancher-branch, its
+// prod section (only when it has one) and its dev section.
+func validateChartVersion(major string, chartCfg ChartVersionConfig) error {
+	if chartCfg.RancherBranch == "" {
+		return fmt.Errorf("chart version %s: rancher-branch is required", major)
+	}
+
+	if chartCfg.HasProd() {
+		if err := validateBuildConfig(major, "prod", chartCfg.Prod); err != nil {
+			return err
+		}
+	}
+
+	return validateBuildConfig(major, "dev", chartCfg.Dev)
 }
 
 // validateBuildConfig validates a single build configuration

@@ -39,6 +39,9 @@ type TemplateData struct {
 // Generate creates TWO Dockerfiles for the specified Rancher minor version:
 // - Dockerfile.{minor} (prod/stable)
 // - Dockerfile.{minor}-dev (dev/prerelease)
+//
+// A line without a prod section (not released yet) has only the dev Dockerfile.
+// No Dockerfile is ever removed here: once a line is released its files stay.
 func Generate(cfg *config.Config, lock *lockfile.Lock, minor, outputDir string) error {
 	// Get chart version config
 	chartCfg, err := cfg.GetChartVersion(minor)
@@ -85,9 +88,11 @@ func Generate(cfg *config.Config, lock *lockfile.Lock, minor, outputDir string) 
 		return fmt.Errorf("failed to create output directory: %w", err)
 	}
 
-	// Generate PROD Dockerfile
-	if err := generateDockerfile(outputDir, minor, "", data, "prod.tmpl"); err != nil {
-		return fmt.Errorf("failed to generate prod Dockerfile: %w", err)
+	// Generate PROD Dockerfile, only for a line that has a prod section
+	if chartCfg.HasProd() {
+		if err := generateDockerfile(outputDir, minor, "", data, "prod.tmpl"); err != nil {
+			return fmt.Errorf("failed to generate prod Dockerfile: %w", err)
+		}
 	}
 
 	// Generate DEV Dockerfile

@@ -35,9 +35,11 @@ type ChartVersionLock struct {
 	UpstreamRefs UpstreamRefsByBuild `yaml:"upstream-refs"`
 }
 
-// UpstreamRefsByBuild separates prod and dev upstream refs
+// UpstreamRefsByBuild separates prod and dev upstream refs.
+// A line that is not released yet has no prod refs, and the lock does not have a
+// prod block for it.
 type UpstreamRefsByBuild struct {
-	Prod UpstreamRefsSet `yaml:"prod"`
+	Prod UpstreamRefsSet `yaml:"prod,omitempty"`
 	Dev  UpstreamRefsSet `yaml:"dev"`
 }
 
@@ -123,6 +125,12 @@ func (l *Lock) UpdateUpstreamRefs(major string, prodRefs, devRefs UpstreamRefsSe
 }
 
 func mergeRefsSet(old, fresh UpstreamRefsSet) (UpstreamRefsSet, bool) {
+	// No refs before and none now, as the prod refs of a line without a prod
+	// section: nothing changed.
+	if old == (UpstreamRefsSet{}) && fresh == (UpstreamRefsSet{}) {
+		return old, false
+	}
+
 	charts, c1 := mergeRef(old.Charts, fresh.Charts)
 	partner, c2 := mergeRef(old.Partner, fresh.Partner)
 	rke2, c3 := mergeRef(old.RKE2, fresh.RKE2)

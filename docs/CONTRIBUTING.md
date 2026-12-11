@@ -254,6 +254,30 @@ When Rancher 2.16 releases:
    git commit -m "Add Rancher 2.16 support"
    ```
 
+### Adding a Rancher Minor That Is Not Released Yet
+
+The line of `main` (for example 2.17) has no production branch yet, so it has no `prod` section and is built as dev images only.
+
+1. **Add it to config.yaml, without `prod`:**
+   ```yaml
+   chart-versions:
+     "2.17":
+       rancher-branch: main
+       dev:
+         charts-branch: dev-v2.16
+         partner-branch: main
+         rke2-branch: main
+   ```
+
+2. **Generate with `make update`**, not `make generate`: the new line has no refs in `lock.yaml` yet, and `make update` queries them.
+   It creates `dockerfiles/Dockerfile.2.17-dev` and a `lock.yaml` entry with `dev` refs only.
+
+3. **Add the line to `VERSION_BRANCH_MAP`** in `.github/workflows/push-to-rancher/common.sh`, in the same PR, or the first tag of the line fails with "No branch mapping found".
+
+4. **When the line is released**, add its `prod` section to `config.yaml` and run `make update`. From then on `generate` refuses a config where the line loses its `prod` section.
+
+How the lines, the charts branches and the bump PRs fit together, and the whole lifecycle of a line: [LINES.md](LINES.md).
+
 ### Updating Base Image
 
 ```bash

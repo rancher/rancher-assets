@@ -3,7 +3,8 @@
 # chart for the Rancher line of the image, read from the index.yaml of the charts commit that is inside the image.
 #
 # It only applies to a dev image (tag ending in -dev) and to a branch whose chartDefaultBranch is on the new catalog:
-# staging, or dev-v2.16, which is a copy of it that the git mirror serves for 2.16. For anything else it does nothing
+# staging, or dev-v2.16, which is a copy of it that the git mirror serves (the dev branch of the 2.16 line and of the
+# 2.17 line, which is not released yet). For anything else it does nothing
 # and exits with 3.
 #
 # "Newest" is the first entry of the chart in the index whose major is the one of the line: the index is ordered by

@@ -74,7 +74,7 @@ A key that the branch does not have is not added. A pin whose chart has no entry
 
 **It never blocks the image.** If the pins step fails (the index cannot be read, `go generate` fails, the commit fails) its changes are dropped, a warning goes to the summary, and the PR has the image commit only. If a check of rancher/rancher fails because of a chart, the second commit can be dropped from the branch and the image merged alone.
 
-**Tests.** `tests/update-pins_test.sh` runs the script against fixtures, and `tests/find_open_bot_pr_test.sh` tests the search of the open PR with a stub of `gh`; both need no network and no clone, and `scripts/test` runs them in CI. The update of an open PR as a whole (the merge, the conflicts, the title and the body) was tried against a local stand-in remote and a stub of `gh`, with the real index, for a first run, a base branch that moved with conflicts, an update, and a repeated run.
+**Tests.** `tests/update-pins_test.sh` runs the script against fixtures, and `tests/find_open_bot_pr_test.sh` tests the search of the open PR with a stub of `gh`; both need no network and no clone, and `scripts/test` runs them in CI (as it does `tests/branch_map_test.sh`, see [Target branches](#target-branches)). The update of an open PR as a whole (the merge, the conflicts, the title and the body) was tried against a local stand-in remote and a stub of `gh`, with the real index, for a first run, a base branch that moved with conflicts, an update, and a repeated run.
 
 ## Target branches
 
@@ -82,24 +82,31 @@ Target branches are explicitly mapped to tag versions in `common.sh`:
 
 ```bash
 declare -A VERSION_BRANCH_MAP=(
-  ["2.16"]="main,release/v2.16"
+  ["2.17"]="main"
+  ["2.16"]="release/v2.16"
 )
 ```
 
+Each line goes to its own Rancher branch: the 2.17 images to `main`, and the 2.16 images to `release/v2.16`, so a 2.16 image does not open a PR against `main`.
+
 **When to update:**
+- **A new line is added to `config.yaml`**: add it here in the same PR, or the first tag of the line fails with "No branch mapping found".
 - **Release branch created**: Move main to next version, add release branch
-  - Example: When `release/v2.16` is cut from main, update to:
+  - Example: When `release/v2.17` is cut from main, update to:
     ```bash
-    ["2.17"]="main"
+    ["2.18"]="main"
+    ["2.17"]="release/v2.17"
     ["2.16"]="release/v2.16"
     ```
 - **EOL version**: Remove the mapping
 - **Multiple branches per version**: Use comma-separated list (no spaces)
-  - Example: `["2.16"]="main,release/v2.16"`
+  - Example: `["2.17"]="main,release/v2.17"`
 
 **How it works:**
-- Tag `v2.16-20260901T1200Z` → looks up `2.16` → updates branches: `main` and `release/v2.16`
+- Tag `v2.17-20261211T1200Z-dev` → looks up `2.17` → updates branches: `main`
 - If version not in map → workflow fails with clear error message
+
+`tests/branch_map_test.sh` checks the map (no network, no clone), and `scripts/test` runs it in CI.
 
 ### Filtering branches at runtime
 

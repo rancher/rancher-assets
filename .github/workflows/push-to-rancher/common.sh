@@ -28,8 +28,12 @@ DRY_RUN="${DRY_RUN:-false}"
 #   After release/v2.16 is cut: "2.17:main" and "2.16:release/v2.16"
 #   After release/v2.17 is cut: "2.18:main" and "2.17:release/v2.17,2.16:release/v2.16"
 #
+# A tag is pushed only to the branches of its own line: the 2.16 images do not open a PR against main.
+# A new line has to be added here in the same PR that adds it to config.yaml, or the first tag of the line
+# fails with "No branch mapping found".
 declare -A VERSION_BRANCH_MAP=(
-  ["2.16"]="main,release/v2.16"
+  ["2.17"]="main"
+  ["2.16"]="release/v2.16"
 )
 
 # Extract minor version from TAG (e.g., v2.16-20260901T1200Z -> 2.16)
