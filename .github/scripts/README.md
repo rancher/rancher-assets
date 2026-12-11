@@ -30,9 +30,6 @@ Scripts in this directory are the canonical implementations used by GitHub Actio
 **`generate-release-notes.sh`** - Generates release notes from metadata
 - Used by: `release.yml`
 
-**`generate-rancher-pr-body.sh`** - Generates PR body for rancher/rancher updates
-- Used by: `release.yml`
-
 ## Usage from Makefile
 
 If Makefile needs workflow functionality, call these scripts directly:
