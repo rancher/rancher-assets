@@ -27,11 +27,6 @@ type ChartVersionConfig struct {
 	Dev           BuildConfig `yaml:"dev"`
 }
 
-// HasProd reports whether the line has a prod section.
-func (c ChartVersionConfig) HasProd() bool {
-	return c.Prod != (BuildConfig{})
-}
-
 // BuildConfig defines upstream branch configuration for a build type
 type BuildConfig struct {
 	ChartsBranch  string `yaml:"charts-branch"`
@@ -49,6 +44,11 @@ type BaseImageConfig struct {
 type ClusterRepoConfig struct {
 	URL  string `yaml:"url"`
 	Path string `yaml:"path"`
+}
+
+// HasProd reports whether the line has a prod section.
+func (c ChartVersionConfig) HasProd() bool {
+	return c.Prod != (BuildConfig{})
 }
 
 // Load reads and parses the config.yaml file
@@ -77,19 +77,7 @@ func (c *Config) Validate() error {
 	}
 
 	for major, chartCfg := range c.ChartVersions {
-		if chartCfg.RancherBranch == "" {
-			return fmt.Errorf("chart version %s: rancher-branch is required", major)
-		}
-
-		// Validate prod config, only when the line has one
-		if chartCfg.HasProd() {
-			if err := validateBuildConfig(major, "prod", chartCfg.Prod); err != nil {
-				return err
-			}
-		}
-
-		// Validate dev config
-		if err := validateBuildConfig(major, "dev", chartCfg.Dev); err != nil {
+		if err := validateChartVersion(major, chartCfg); err != nil {
 			return err
 		}
 	}
@@ -123,6 +111,22 @@ func clusterRepoKeyErr(repo, key string) error {
 	}
 	text += " is required"
 	return errors.New(text)
+}
+
+// validateChartVersion validates the config of one line: its rancher-branch, its
+// prod section (only when it has one) and its dev section.
+func validateChartVersion(major string, chartCfg ChartVersionConfig) error {
+	if chartCfg.RancherBranch == "" {
+		return fmt.Errorf("chart version %s: rancher-branch is required", major)
+	}
+
+	if chartCfg.HasProd() {
+		if err := validateBuildConfig(major, "prod", chartCfg.Prod); err != nil {
+			return err
+		}
+	}
+
+	return validateBuildConfig(major, "dev", chartCfg.Dev)
 }
 
 // validateBuildConfig validates a single build configuration

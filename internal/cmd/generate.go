@@ -47,7 +47,7 @@ func Generate(ctx context.Context, args []string) error {
 		return fmt.Errorf("failed to load lock file: %w", err)
 	}
 
-	if err := checkReleasedLinesKeepProd(cfg, lock); err != nil {
+	if err = checkReleasedLinesKeepProd(cfg, lock); err != nil {
 		return err
 	}
 
