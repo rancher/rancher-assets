@@ -127,3 +127,23 @@ cluster-repos:
 		t.Fatalf("dev charts-branch = %q, want dev-v2.16", chartCfg.Dev.ChartsBranch)
 	}
 }
+
+func TestHasProd(t *testing.T) {
+	cases := []struct {
+		name string
+		cfg  ChartVersionConfig
+		want bool
+	}{
+		{"prod and dev", ChartVersionConfig{Prod: build("release-v2.16"), Dev: build("dev-v2.16")}, true},
+		{"dev only", ChartVersionConfig{Dev: build("dev-v2.16")}, false},
+		{"prod half defined", ChartVersionConfig{Prod: BuildConfig{ChartsBranch: "release-v2.16"}}, true},
+	}
+
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			if got := c.cfg.HasProd(); got != c.want {
+				t.Fatalf("HasProd() = %v, want %v", got, c.want)
+			}
+		})
+	}
+}

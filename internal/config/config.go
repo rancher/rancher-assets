@@ -16,10 +16,20 @@ type Config struct {
 }
 
 // ChartVersionConfig defines a Rancher minor version configuration (e.g., 2.14, 2.15)
+//
+// Dev is always required. Prod is optional: a line that is not released yet has
+// no prod section and is built as dev images only, so that a change of a
+// production branch does not release it. A prod section that is present has to
+// be complete.
 type ChartVersionConfig struct {
 	RancherBranch string      `yaml:"rancher-branch"`
 	Prod          BuildConfig `yaml:"prod"`
 	Dev           BuildConfig `yaml:"dev"`
+}
+
+// HasProd reports whether the line has a prod section.
+func (c ChartVersionConfig) HasProd() bool {
+	return c.Prod != (BuildConfig{})
 }
 
 // BuildConfig defines upstream branch configuration for a build type
@@ -71,9 +81,11 @@ func (c *Config) Validate() error {
 			return fmt.Errorf("chart version %s: rancher-branch is required", major)
 		}
 
-		// Validate prod config
-		if err := validateBuildConfig(major, "prod", chartCfg.Prod); err != nil {
-			return err
+		// Validate prod config, only when the line has one
+		if chartCfg.HasProd() {
+			if err := validateBuildConfig(major, "prod", chartCfg.Prod); err != nil {
+				return err
+			}
 		}
 
 		// Validate dev config
