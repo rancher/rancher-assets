@@ -29,7 +29,7 @@ generated-at: ...
 generator-version: v0.1.0
 ```
 
-Branches come from `config.yaml` (`chart-versions.<minor>.prod|dev`). `fetched-at` only changes when a ref's branch or commit changes.
+Branches come from `config.yaml` (`chart-versions.<minor>.prod|dev`). A line without a `prod` section (not released yet) has only the `dev` block here, and only `Dockerfile.<minor>-dev`. `fetched-at` only changes when a ref's branch or commit changes.
 
 ## How It Gets Updated
 
