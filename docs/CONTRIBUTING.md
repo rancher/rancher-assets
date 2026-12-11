@@ -276,6 +276,8 @@ The line of `main` (for example 2.17) has no production branch yet, so it has no
 
 4. **When the line is released**, add its `prod` section to `config.yaml` and run `make update`. From then on `generate` refuses a config where the line loses its `prod` section.
 
+How the lines, the charts branches and the bump PRs fit together, and the whole lifecycle of a line: [LINES.md](LINES.md).
+
 ### Updating Base Image
 
 ```bash

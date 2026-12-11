@@ -77,6 +77,7 @@ See [CONTRIBUTING.md](docs/CONTRIBUTING.md) for development workflow and contrib
 
 - [BACKGROUND.md](docs/BACKGROUND.md) - Architecture, design decisions, technical context
 - [CONTRIBUTING.md](docs/CONTRIBUTING.md) - Development workflow, build system, testing
+- [LINES.md](docs/LINES.md) - Rancher lines, charts branches, dev-only lines and bump PRs
 - [VERSION.md](VERSION.md) - Versioning strategy, release workflows, version tracking
 
 ## License
